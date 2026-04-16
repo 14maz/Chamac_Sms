@@ -1,0 +1,28 @@
+Schema patterns summary for future SMS-related migrations
+
+Scope reviewed:
+- database/migrations directory appears empty in the current workspace.
+- No additional migration files were found to compare against the businesses table migration.
+
+Observed conventions from project context:
+- Table names should use plural snake_case.
+- Column names should use short snake_case names.
+- Status fields should be stored as string columns.
+- Flexible configuration data should use jsonb.
+- Timestamps should be included on tables.
+- Soft deletes should be included where records may need to be retained logically.
+- Composite indexes are expected where query patterns will benefit from them.
+
+Guidance for future SMS schema:
+- Keep SMS-related tables plural and snake_case, matching Laravel migration conventions.
+- Prefer short, clear column names for identifiers, foreign keys, status, counts, and timestamps.
+- Use string columns for workflow/status values instead of enums unless a strong reason exists otherwise.
+- Use jsonb for provider payloads, delivery metadata, or campaign configuration that may evolve.
+- Include created_at and updated_at timestamps on operational tables.
+- Add soft deletes to entities that may require recovery or audit retention.
+- Add composite indexes for high-cardinality filter paths such as business_id + status, campaign_id + status, or recipient_id + created_at, depending on query usage.
+- Favor explicit index naming that is easy to trace in migration history.
+
+Notes:
+- Because no migration files were present in the workspace, this summary is based on the established project context rather than multiple migration examples.
+- No application code was modified.

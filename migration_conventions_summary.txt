@@ -1,0 +1,50 @@
+Summary of migration style and conventions to mirror:
+
+- Migration structure:
+  - Anonymous migration class: `return new class extends Migration`.
+  - `up()` uses `Schema::create(...)`.
+  - `down()` uses `Schema::dropIfExists(...)`.
+
+- Imports/style:
+  - Uses `Illuminate\Database\Migration`, `Blueprint`, `Schema`, and `DB` when needed.
+  - Explicit, minimal import set.
+
+- Column naming conventions:
+  - Lowercase `snake_case` column names.
+  - Short, descriptive names.
+  - `status` is stored as a string column.
+  - `slug` is used for unique business identity.
+  - `timezone`, `currency`, `settings` are plain descriptive names.
+
+- Data types and lengths:
+  - Uses explicit lengths for strings: e.g. `name` 255, `slug` 100, `status` 20, `timezone` 64.
+  - Uses `char(3)` for ISO currency codes.
+  - Uses `jsonb` for flexible settings payloads.
+  - Defaults are set directly on columns.
+
+- Defaults/patterns:
+  - `status` defaults to `'active'`.
+  - `timezone` defaults to `'UTC'`.
+  - `currency` defaults to `'USD'`.
+  - `settings` defaults to an empty JSON object via `DB::raw("'{}'::jsonb")`.
+
+- Timestamps / soft deletes:
+  - Always includes `$table->timestamps();`
+  - Always includes `$table->softDeletes();`
+
+- Indexing patterns:
+  - Adds explicit composite index: `$table->index(['status', 'created_at']);`
+  - Unique constraint on business identifier: `$table->unique()` on `slug`.
+
+- Schema patterns to mirror for the SMS domain:
+  - Prefer plural table names, snake_case columns.
+  - Use explicit lengths for text fields.
+  - Use `status` strings for state machines.
+  - Use `jsonb` for configurable payloads/settings where needed.
+  - Include timestamps and soft deletes unless a table is strictly immutable/log-style.
+  - Add explicit indexes for common filters/sorts:
+    - campaign status + scheduled/created time
+    - message status + campaign_id / recipient fields
+    - wallet/business foreign keys + status/created_at
+    - delivery receipt message_id / provider_message_id / status
+  - Use unique constraints for idempotency keys, slugs, provider references, or other deduplication identifiers.

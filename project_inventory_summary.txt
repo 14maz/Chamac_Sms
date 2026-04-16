@@ -1,0 +1,32 @@
+Project inventory summary
+
+Repository state:
+- No files were found in the workspace at the time of inspection.
+
+Requested Laravel structure inventory:
+- composer.json: missing
+- routes/: missing
+- app/: missing
+- config/: missing
+- database/migrations/: missing
+- SMS-related files: missing
+- Billing-related files: missing
+- Queue-related files: missing
+- Webhook-related files: missing
+
+Implication for SMS engine implementation:
+- There are currently no existing Laravel application files to extend.
+- The SMS engine files should be added under a standard Laravel layout once the project is populated, likely including:
+  - app/Services/
+  - app/Jobs/
+  - app/Http/Controllers/
+  - app/Http/Controllers/Webhook/
+  - app/Models/
+  - routes/api.php
+  - routes/web.php
+  - config/
+  - database/migrations/
+
+Notes:
+- This inventory is limited by the empty workspace state returned by the file listing.
+- No application code was modified.
